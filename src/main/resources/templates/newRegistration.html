@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link th:href="@{/css/mycss.css}" rel="stylesheet" type="text/css">
+    <title>新規登録</title>
+    <style>
+        /* エラーメッセージのスタイル */
+        .error {
+            color: red;
+            /* Thymeleaf/サーバー側エラーがない場合はJSで制御するため、デフォルト非表示 */
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="innerWrap">
+    <main>
+        <h2>新規登録</h2>
+
+        <div class="form-container">
+            <form th:action="@{/codelib/confim}" method="post" th:object="${registForm}" id="registForm">
+
+                <div class="form-row">
+                    <label for="loginId" class="form-label">ログインID</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="loginId" th:field="*{loginId}"
+                        required
+                        pattern="[a-zA-z0-9]{4,12}"
+                        title="4～12の半角英数字で入力して下さい">
+                        <span class="error" th:if="${#fields.hasErrors('loginId')}" th:errors="*{loginId}"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="password" class="form-label">パスワード</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" name="password" th:field="*{password}"
+                        required
+                        pattern="[a-zA-z0-9]{8,16}"
+                        title="8～16の半角英数字で入力して下さい">
+                        <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="confirmPassword" class="form-label">パスワード確認</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                        th:field="*{confirmPassword}"
+                        required
+                        pattern="[a-zA-z0-9]{8,16}"
+                        title="8～16の半角英数字で入力して下さい">
+                        
+                        <span id="errorMessage" class="error">パスワードが正しくありません。もう一度入力して下さい</span>
+                        
+                        <span class="error" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></span>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <label for="name" class="form-label">名前</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="name" name="name" th:field="*{name}" required>
+                        <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <label for="email" class="form-label">メールアドレス</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" name="email" th:field="*{email}" required>
+                        <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="zipcode" class="form-label">郵便番号</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="zipcode" name="zipcode" th:field="*{zipcode}"
+                        required
+                        pattern="\d{3}-?\d{4}"
+                        title="7桁の数字（例: 123-4567 または 1234567）で入力して下さい">
+                        <span class="error" th:if="${#fields.hasErrors('zipcode')}" th:errors="*{zipcode}"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="address" class="form-label">住所</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="address" name="address" th:field="*{address}" required>
+                        <span class="error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="phone" class="form-label">電話番号</label>
+                    <div class="input-wrapper">
+                        <input type="tel" id="phone" name="phone" th:field="*{phone}"
+                        required
+                        pattern="\d{2,4}-?\d{2,4}-?\d{4}"
+                        title="市外局番からハイフンを入れて入力して下さい。例: 090-1234-5678">
+                        <span class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+                    </div>
+                </div>
+                
+                <div class="terms-checkbox-area">
+                    <label for="agreement">
+                        <input type="checkbox" id="agreement" th:field="*{agreement}">
+                        <a th:href="@{/codelib/term}" target="_blank" onclick="event.stopPropagation();">利用規約</a>に同意します
+                    </label>
+                    <span class="error" th:if="${#fields.hasErrors('agreement')}" th:errors="*{agreement}"></span>
+                </div>
+                
+                <div class="button-area">
+                    <button class="btn btn-primary" type="submit" form="registForm">確認画面へ</button> 
+                    <button class="btn btn-secondary" type="button" onclick="history.back()">戻る</button>
+                </div>
+                
+            </form>
+        </div>
+    </main>
+</div>
+
+<script>
+document.getElementById('registForm').addEventListener('submit', function(event) {
+    var password = document.getElementById('password').value;
+    var confirmPassword = document.getElementById('confirmPassword').value;
+    var errorMessage = document.getElementById('errorMessage');
+    
+    // パスワードが一致しない場合
+    if (password !== confirmPassword) {
+        errorMessage.style.display = 'block'; // エラーメッセージを表示
+        event.preventDefault(); // フォームの送信をキャンセル
+    } else {
+        errorMessage.style.display = 'none'; // エラーメッセージを非表示
+    }
+});
+</script>
+</body>
+</html>

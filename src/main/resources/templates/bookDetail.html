@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"></html>
+<html>
+<head>
+    <link th:href="@{/css/mycss.css}" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
+    <title>CodeLib</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: sans-serif;
+            padding-top: 50px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .detail-table {
+            width: 700px;
+            margin-bottom: 60px;
+            border-collapse: collapse;
+            border: none;
+        }
+        .detail-table tr,
+        .detail-table th,
+        .detail-table td {
+            border: none !important;
+            padding: 0;
+        }
+        .detail-table th {
+            width: 150px;
+            text-align: left;
+            padding-right: 20px;
+            padding-bottom: 25px;
+            vertical-align: top;
+        }
+        .detail-table td {
+            padding-bottom: 25px;
+        }
+        .detail-table td span {
+            display: inline-block;
+            min-width: 450px;
+            padding: 10px 15px;
+            border: 1px solid currentColor;
+            text-align: center;
+        }
+        .button {
+            width: 700px;
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        .button button {
+            padding: 10px 25px;
+            margin-left: 15px;
+            border-radius: 20px; 
+            border: 1px solid currentColor;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <form action="@{/}" method="post" th:object="${book}">
+        <input type="hidden" name="id" th:value="*{bid}" />
+        <h1>書籍詳細</h1>
+        <table border="1" width="700">
+            <tr>
+                <th>書籍ID</th>
+                <td><span th:text="*{bid}"></span></td>
+            </tr>
+            <tr>
+                <th>著者</th>
+                <td><span th:text="*{author}"></span></td>
+            </tr>
+            <tr>
+                <th>書籍名</th>
+                <td><span th:text="*{bname}"></span></td>
+            </tr>
+            <tr>
+                <th>出版社</th>
+                <td><span th:text="*{publish}"></span></td>
+            </tr>
+            <tr>
+                <th>貸出状況</th>
+                <td th:switch="*{ret}">
+                    <!-- true を貸し出し中としました -->
+                    <span th:case="false">貸出可能</span>
+                    <span th:case="true">貸出中</span>
+                    <span th:case="null">貸出不可</span>
+                    <span th:case="*">--</span> </td>
+            </tr>
+        </table>
+        <div class="button">
+            <button type="submit" th:formaction="@{/codelib/returnSearchResult}" class="submit">戻る</button>
+            <button type="submit" th:formaction="@{/codelib/rentalPost}" class="submit" th:if="*{ret}==false">貸出</button>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>貸出画面 - CodeLib</title>
+    <link th:href="@{/css/mycss.css}" rel="stylesheet" type="text/css">
+    <style>
+  
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            margin: 40px;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+
+        h1 {
+            margin-bottom: 50px;
+        }
+        
+        .form-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px; 
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: white;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            justify-content: flex-start; 
+        }
+        
+        .required-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+            color: #343a40;
+        }
+        
+        .required-circle {
+            width: 20px;
+            height: 20px;
+            background-color: red;
+            border-radius: 50%;
+            color: white;
+            font-size: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .form-input {
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .text-input {
+            padding: 8px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            width: 200px; 
+        }
+        
+        .error-message {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .number-input {
+            padding: 8px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            width: 80px; 
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        /* フォーム外のボタンを<a>タグとして扱うためのスタイル */
+        .button-link {
+            text-decoration: none;
+        }
+
+        .button {
+            padding: 10px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            transition: background-color 0.3s;
+            display: block; 
+        }
+        
+        .cancel-button {
+            background-color: #add8e6; 
+            color: #333;
+        }
+        
+        .cancel-button:hover {
+            background-color: #87cefa; 
+        }
+
+        .submit-button {
+            background-color: #4a90e2; 
+            color: white;
+        }
+        
+        .submit-button:hover {
+            background-color: #357bd8;
+        }
+    </style>
+</head>
+<body>
+    <h1>貸出</h1>
+
+    <form th:action="@{/codelib/check_rental}" method="post" id="rental-form" class="form-area">
+        
+        <div class="input-group">
+            <label for="bookId" class="required-label">
+                <span class="required-circle">必<br>須</span>
+                本のid
+            </label>
+            <div class="form-input">
+                <input type="text" id="bookId" name="bookId" class="text-input" placeholder="本のidを入力" required th:value="${bookId}">
+                <p class="error-message" th:text="${error}" th:if="${error}"></p> 
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="rentalCount" class="required-label">
+                <span class="required-circle">必<br>須</span>
+                書籍個数
+            </label>
+            <div class="form-input">
+                <input type="number" id="rentalCount" name="rentalCount" class="number-input" min="1" max="99" required th:value="${rentalCount != null ? rentalCount : 1}">
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <a th:href="@{/codelib/user_menu}" class="button-link">
+                <button type="button" class="button cancel-button">キャンセル</button>
+            </a>
+            
+            <button type="submit" form="rental-form" class="button submit-button">貸出決定</button>
+        </div>
+        
+    </form>
+
+
+</body>
+</html>

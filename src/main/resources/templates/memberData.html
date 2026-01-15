@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"></html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>CodeLib</title>
+    <link th:href="@{/css/mycss.css}" rel="stylesheet" type="text/css">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: sans-serif;
+            padding-top: 50px;
+        }
+        form {
+            width: 700px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .login-id-row {
+            width: 500px;
+            margin-bottom: 30px;
+        }
+        .login-id-row label {
+            width: 150px;
+            text-align: left;
+            padding-right: 50px;
+        }
+        .login-id-row span {
+            flex-grow: 1;
+        }
+        .data-table {
+            width: 700px;
+            margin-bottom: 50px;
+            border-collapse: collapse;
+            border: none;
+        }
+        .data-table tr,
+        .data-table th,
+        .data-table td {
+            border: none !important;
+            padding: 0;
+        }
+        .data-table th {
+            width: 150px;
+            text-align: left;
+            padding-right: 20px;
+            padding-bottom: 25px;
+            vertical-align: top;
+        }
+        .data-table td {
+            padding-bottom: 25px;
+            flex-grow: 1;
+        }
+        .data-table input[type="text"] {
+            display: block;
+            width: 450px;
+            padding: 10px 15px;
+            border: 1px solid currentColor;
+            box-sizing: border-box;
+        }
+        .button {
+            width: 700px;
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .button button {
+            padding: 10px 40px;
+            margin: 0 30px;
+            border-radius: 20px; 
+            border: 1px solid currentColor;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <form action="@{/}" method="post" th:object="${member}">
+        <h1>情報変更</h1>
+        <a class="login-id-row">ログインID:<span th:text="*{mid}"></span></a>
+        <table border="1" width="700" class="data-table">
+            <tr>
+                <th>名前</th>
+                <td><input type="text" name="mname" th:value="*{mname}"></td>
+            </tr>
+            <tr>
+                <th>メールアドレス</th>
+                <td><input type="text" name="email" th:value="*{email}"></td>
+            </tr>
+            <tr>
+                <th>郵便番号</th>
+                <td><input type="text" name="postcode" th:value="*{postcode}"></td>
+            </tr>
+            <tr>
+                <th>住所</th>
+                <td><input type="text" name="address" th:value="*{address}"></td>
+            </tr>
+            <tr>
+                <th>電話番号</th>
+                <td><input type="text" name="phone" th:value="*{phone}"></td>
+            </tr>
+        </table>
+        <div class="button">
+            <button type="submit" th:formaction="@{/codelib/updateData}" class="submit">変更</button>
+            <button type="submit" th:formaction="@{/codelib/returnMenue}" class="submit">戻る</button>
+        </div>
+    </form>
+</body>
+</html>

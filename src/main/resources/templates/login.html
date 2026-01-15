@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CodeLib</title>
+    <link th:href="@{/css/mycss.css}" rel="stylesheet" type="text/css">
+    <style>
+        /* 簡易的なスタイルを適用します */
+        body {
+            font-family: Arial, sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 80vh;
+            background-color: #f9f9f9;
+        }
+
+        .login-container {
+            width: 400px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: 120px 1fr; /* ラベルと入力欄の幅を調整 */
+            align-items: center;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            text-align: right;
+            padding-right: 15px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box; /* paddingを含めてwidth 100%にする */
+        }
+
+        .validation-error {
+            color: red;
+            font-size: 12px;
+            text-align: left;
+            /* パスワード欄の下に表示するために調整 */
+            grid-column: 2; /* グリッドの2列目に配置 */
+            margin-top: -10px; /* パスワード欄に近づける */
+            margin-bottom: 10px;
+        }
+
+        .login-button,
+        .register-button {
+            width: 250px; /* ボタンの幅を画像に合わせる */
+            padding: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 1px solid #888;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .forgot-password-link {
+            display: block;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .forgot-password-link a {
+            color: blue;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>ログイン画面</h1>
+
+        <form th:object="${loginForm}" method="post">
+
+            <div class="form-group">
+                <label for="loginId">ログインID</label>
+                <input type="text" id="loginId" th:field="*{loginId}">
+            </div>
+
+            <div class="form-group">
+                <label for="password">パスワード</label>
+                <input type="password" id="password" th:field="*{password}">
+            </div>
+
+            <div class="form-group">
+                <div th:if="${param.error} or ${errorMessage}" class="validation-error">
+                    <p>idまたはパスワードが正しくありません。もう一度入力してください</p>
+                </div>
+            </div>
+
+
+            <button type="submit" class="login-button" th:formaction="@{/codelib/login}">ログイン</button>
+            <button type="submit" class="login-button" th:formaction="@{/codelib/regist}">新規登録</button>
+            <div class="forgot-password-link">
+                <a th:href="@{/codelib/forgot-password}">idまたはパスワードを忘れた場合</a>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>

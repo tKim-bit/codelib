@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link th:href="@{/css/mycss.css}" rel="stylesheet" type="text/css">
+    <title>新規登録確認画面</title>
+</head>
+<body>
+    
+<div class="innerWrap">
+    <main>
+        <h2>新規登録確認</h2>
+        <div class="form-container">
+            
+            <div class="form-row">
+                <span class="form-label">ログインID</span>
+                <div class="input-wrapper">
+                    <span class="confirmation-value" th:text="${loginId}"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <span class="form-label">パスワード</span>
+                <div class="input-wrapper">
+                    <span class="confirmation-value">********</span> 
+                </div>
+            </div>
+
+            <div class="form-row">
+                <span class="form-label">名前</span>
+                <div class="input-wrapper">
+                    <span class="confirmation-value" th:text="${name}"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <span class="form-label">メールアドレス</span>
+                <div class="input-wrapper">
+                    <span class="confirmation-value" th:text="${email}"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <span class="form-label">郵便番号</span>
+                <div class="input-wrapper">
+                    <span class="confirmation-value" th:text="${zipcode}"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <span class="form-label">住所</span>
+                <div class="input-wrapper">
+                    <span class="confirmation-value" th:text="${address}"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <span class="form-label">電話番号</span>
+                <div class="input-wrapper">
+                    <span class="confirmation-value" th:text="${phone}"></span>
+                </div>
+            </div>
+            
+        </div> 
+
+        <form th:action="@{/codelib/complete}" method="post">
+            <input type="hidden" name="loginId" th:value="${loginId}">
+            <input type="hidden" name="password" th:value="${password}">
+            <input type="hidden" name="name" th:value="${name}">
+            <input type="hidden" name="email" th:value="${email}">
+            <input type="hidden" name="zipcode" th:value="${zipcode}">
+            <input type="hidden" name="address" th:value="${address}">
+            <input type="hidden" name="phone" th:value="${phone}">
+            <input type="hidden" name="agreement" th:value="${agreement}">
+
+            <div class="button-area">
+                <button class="btn btn-primary" type="submit">会員登録</button> 
+                <button class="btn btn-secondary" type="button" onclick="history.back()">戻る</button>
+            </div>
+        </form>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CodeLib</title>
+    <link th:href="@{/css/mycss.css}" rel="stylesheet" type="text/css">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+        }
+        .container {
+            width: 100%;
+            padding: 30px;
+            box-sizing: border-box; 
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .search-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .search-row label {
+            width: 120px;
+            margin-right: 10px;
+        }
+        .search-row input[type="text"] {
+            flex-grow: 1;
+            padding: 8px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 50px;
+        }
+        .buttons button {
+            padding: 10px 20px;
+            margin-left: 20px;
+            border-radius: 20px; 
+            border: 1px solid currentColor;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>蔵書検索</h1>
+        <form th:action="@{/codelib/searchResult}" method="post" th:object="${searchForm}">
+            <div class="search-row">
+                <label for="author">著者検索</label>
+                <input type="text" id="author" name="author" th:value="*{author}" placeholder="著者名を入力">
+            </div>
+            <div class="search-row">
+                <label for="title">書籍名検索</label>
+                <input type="text" id="title" name="title" th:value="*{title}" placeholder="書籍名を入力">
+            </div>
+            <div th:if="${#fields.hasGlobalErrors()}">
+                <p style="color: red; text-align: center;" th:each="err : ${#fields.globalErrors()}" th:text="${err}">
+                    エラーメッセージがここに表示されます
+                </p>
+            </div>
+            <div class="buttons">
+                <button type="submit" th:formaction="@{/codelib/returnMenue}" id="return-btn">戻る</button>
+                <button type="submit" id="search-btn">検索</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

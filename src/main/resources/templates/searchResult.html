@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CodeLib</title>
+    <link th:href="@{/css/mycss.css}" rel="stylesheet" type="text/css">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: sans-serif;
+            padding-top: 30px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .search-criteria-table {
+            width: 600px; 
+            margin-bottom: 40px;
+            border-collapse: collapse; 
+            border: none; 
+        }
+        .search-criteria-table tr,
+        .search-criteria-table th,
+        .search-criteria-table td {
+            border: none !important;
+            padding: 0;
+        }
+        .search-criteria-table th {
+            width: 100px; 
+            text-align: left; 
+            padding-right: 20px; 
+            padding-bottom: 20px; 
+            vertical-align: top;
+        }
+        .search-criteria-table td span {
+            display: inline-block;
+            min-width: 300px;
+            padding: 5px;
+            border: 1px solid currentColor;
+        }
+        .search-criteria-table td {
+            padding-bottom: 20px;
+        }
+        .search-results-table {
+            margin-bottom: 30px;
+            border-collapse: collapse;
+            width: 700px;
+        }
+        .search-results-table th, .search-results-table td {
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        .search-results-table th:nth-child(1), 
+        .search-results-table td:nth-child(1) {
+            width: 40%;
+        }
+        .search-results-table th:nth-child(2),
+        .search-results-table td:nth-child(2) {
+            width: 25%;
+        }
+        .search-results-table th:nth-child(3),
+        .search-results-table td:nth-child(3) {
+            width: 20%;
+        }
+        .search-results-table th:nth-child(4),
+        .search-results-table td:nth-child(4) {
+            width: 15%;
+        }
+        .buttons {
+            position: fixed; 
+            right: 40px; 
+            bottom: 40px;
+            display: flex;
+            justify-content: flex-end;
+            width: auto;
+            margin-top: 0;
+        }
+        .buttons button {
+            padding: 10px 25px;
+            border-radius: 20px; 
+            border: 1px solid currentColor;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>蔵書検索</h1>
+    <table border="1" width="600" class="search-criteria-table"> 
+        <tr>
+            <th>著者</th>
+            <td><span th:text="${author}"></span></td>
+        </tr>
+        <tr>
+            <th>書籍名</th>
+            <td><span th:text="${title}"></span></td>
+        </tr>
+    </table>
+    <table border="1" width="700" class="search-results-table">
+        <tr>
+            <th>書籍名</th>
+            <th>著者</th>
+            <th>出版社名</th>
+            <th>貸出状況</th>
+        </tr>
+        <tr th:each="b,row:${bList}">
+            <td><a th:href="@{/codelib/detail/__${b.bid}__}"
+                    th:text="${b.bname}"></a></td>
+                    
+            <td><span th:text="${b.author}"></span></td>
+            <td><span th:text="${b.publish}"></span></td>
+            <!-- <td><span th:text="${b.ret ? '貸出中' : '利用可能'}"></span></td> -->
+            <td><span th:text="${b.ret ? '貸出中' : '貸出可能'}"></span>
+            <!-- <td><span th:text="${b.ret ? '貸出可能' : '利用中'}"></span> -->
+        </tr>
+    </table>
+    <div class="buttons">
+        <form action="@{/}" method="post"> 
+            <button type="submit" th:formaction="@{/codelib/returnSearch}" id="return-btn">戻る</button>
+        </form>
+    </div>
+</body>
+</html>
